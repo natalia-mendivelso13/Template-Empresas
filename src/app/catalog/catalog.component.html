@@ -1,0 +1,25 @@
+<div class="catalog-page">
+
+  <header class="catalog-header">
+    <div>
+      <span class="page-tag">Catálogo</span>
+      <h1>Modelos de referencia</h1>
+      <p>Elige el modelo que quieres usar como referencia para comenzar el proceso de medición de tu talla.</p>
+    </div>
+    <div class="catalog-meta">{{ products.length }} modelos disponibles</div>
+  </header>
+
+  <div class="catalog-grid">
+    <div class="shoe-card" *ngFor="let p of products" [routerLink]="['/product', p.id]">
+      <div class="shoe-img">
+        <img [src]="p.image" [alt]="p.name" loading="lazy" />
+        <span class="shoe-category">{{ p.category }}</span>
+      </div>
+      <div class="shoe-body">
+        <h3 class="shoe-name">{{ p.name }}</h3>
+        <span class="shoe-action">Ver detalle →</span>
+      </div>
+    </div>
+  </div>
+
+</div>

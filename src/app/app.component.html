@@ -1,0 +1,22 @@
+<nav class="navbar" *ngIf="showNav">
+  <div class="nav-inner">
+    <a class="nav-brand" routerLink="/dashboard">
+      <span class="brand-name">Sole<strong>Sync</strong></span>
+    </a>
+    <div class="nav-links">
+      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Inicio</a>
+      <a routerLink="/catalog"   routerLinkActive="active">Modelos</a>
+    </div>
+    <div class="nav-user" *ngIf="auth.currentUser | async as user">
+      <div class="user-chip">
+        <span class="user-avatar">{{ user.name.charAt(0).toUpperCase() }}</span>
+        <span class="user-name">{{ user.name.split(' ')[0] }}</span>
+      </div>
+      <button class="btn-logout" (click)="logout()">Salir</button>
+    </div>
+  </div>
+</nav>
+
+<main [class.with-nav]="showNav">
+  <router-outlet></router-outlet>
+</main>

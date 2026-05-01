@@ -1,0 +1,51 @@
+<div class="auth-page">
+  <div class="auth-card">
+
+    <!-- Tabs -->
+    <div class="auth-tabs">
+      <button [class.active]="!isRegister" (click)="switchMode('login')">Iniciar sesión</button>
+      <button [class.active]="isRegister"  (click)="switchMode('register')">Crear cuenta</button>
+    </div>
+
+    <div class="auth-header">
+      <h2>{{ isRegister ? 'Crea tu cuenta' : 'Bienvenido/a' }}</h2>
+      <p>{{ isRegister ? 'Únete para comenzar a medir tu talla' : 'Accede a tu herramienta de medición' }}</p>
+    </div>
+
+    <form (ngSubmit)="submit()" #f="ngForm">
+
+      <div class="field" *ngIf="isRegister">
+        <label for="name">Nombre completo</label>
+        <input id="name" type="text" [(ngModel)]="name" name="name"
+               placeholder="Tu nombre" autocomplete="name" />
+      </div>
+
+      <div class="field">
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email" [(ngModel)]="email" name="email"
+               placeholder="ejemplo@correo.com" autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" [(ngModel)]="password" name="password"
+               placeholder="••••••••" autocomplete="current-password" />
+      </div>
+
+      <div class="error-msg" *ngIf="error">{{ error }}</div>
+
+      <button type="submit" class="btn-primary">
+        {{ isRegister ? 'Crear cuenta' : 'Iniciar sesión' }}
+      </button>
+
+    </form>
+
+    <p class="switch-link">
+      {{ isRegister ? '¿Ya tienes cuenta?' : '¿No tienes cuenta?' }}
+      <button type="button" class="link-btn" (click)="switchMode(isRegister ? 'login' : 'register')">
+        {{ isRegister ? 'Inicia sesión' : 'Regístrate gratis' }}
+      </button>
+    </p>
+
+  </div>
+</div>

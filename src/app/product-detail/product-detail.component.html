@@ -1,0 +1,45 @@
+<div class="detail-page" *ngIf="product">
+
+  <button class="btn-back" (click)="goBack()">
+    ← Volver al catálogo
+  </button>
+
+  <div class="detail-layout">
+
+    <!-- Imagen -->
+    <div class="detail-img-wrap">
+      <img [src]="product.image" [alt]="product.name" />
+      <span class="detail-category">{{ product.category }}</span>
+    </div>
+
+    <!-- Info -->
+    <div class="detail-info">
+
+      <div class="detail-meta">
+        <span class="meta-tag">Modelo de referencia</span>
+      </div>
+
+      <h1 class="detail-name">{{ product.name }}</h1>
+
+      <p class="detail-desc">{{ product.description }}</p>
+
+      <div class="detail-features">
+        <h4>Materiales</h4>
+        <div class="features-list">
+          <span class="feature-pill" *ngFor="let f of product.features">{{ f }}</span>
+        </div>
+      </div>
+
+      <div class="detail-action">
+        <button class="btn-measure" (click)="measure()">
+          <span class="measure-icon">◎</span>
+          Medir mi talla
+          <span class="measure-arrow">→</span>
+        </button>
+        <p class="action-hint">Serás redirigido a la app de medición externa</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>

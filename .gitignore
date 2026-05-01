@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out-tsc/
+.angular/
+package-lock.json
+npm-debug.log*
+.DS_Store
+/src/assets/.gitkeep

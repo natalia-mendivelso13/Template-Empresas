@@ -1,0 +1,55 @@
+<div class="dashboard">
+
+  <!-- Bienvenida -->
+  <section class="welcome">
+    <div class="welcome-inner">
+      <div class="welcome-text">
+        <span class="welcome-tag">Panel principal</span>
+        <h1>Hola, <span class="name-highlight">{{ userName }}</span>.</h1>
+        <p>Bienvenido/a a tu herramienta para medir tu talla de zapato de forma fácil, rápida y precisa. Selecciona un modelo de referencia para comenzar el proceso de medición.</p>
+        <button class="btn-cta" (click)="goCatalog()">
+          Ver modelos de referencia
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+      <div class="welcome-visual">
+        <div class="visual-ring">
+          <span>◎</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pasos -->
+  <section class="steps-section">
+    <h2 class="section-label">¿Cómo funciona?</h2>
+    <div class="steps-grid">
+      <div class="step-card" *ngFor="let step of steps; let i = index">
+        <div class="step-number">{{ i + 1 }}</div>
+        <div class="step-icon">{{ step.icon }}</div>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.desc }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preview de modelos -->
+  <section class="preview-section">
+    <div class="preview-header">
+      <h2 class="section-label">Modelos destacados</h2>
+      <button class="btn-link" (click)="goCatalog()">Ver todos →</button>
+    </div>
+    <div class="preview-grid">
+      <div class="preview-card" *ngFor="let p of featured" (click)="goCatalog()">
+        <div class="preview-img">
+          <img [src]="p.image" [alt]="p.name" />
+          <span class="category-chip">{{ p.category }}</span>
+        </div>
+        <div class="preview-info">
+          <h3>{{ p.name }}</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
