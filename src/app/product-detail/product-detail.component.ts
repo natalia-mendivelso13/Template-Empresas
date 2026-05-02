@@ -21,10 +21,22 @@ export class ProductDetailComponent implements OnInit {
   ngOnInit() {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.product = this.products.getProduct(id);
+    this.route.queryParams.subscribe(params => {
+      if (params['size']) {
+        this.selectedSize = Number(params['size']);
+      }
+    });
     if (!this.product) this.router.navigate(['/catalog']);
   }
+  selectedSize: number | null = null;
 
+  selectSize(size: number) {
+    this.selectedSize = size;
+  }
   goBack() { this.router.navigate(['/catalog']); }
-
+  goToMeasurement() {
+    window.open('https://localhost:4201', '_blank');
+  }
   measure() { window.open(this.MEASURE_URL, '_blank', 'noopener'); }
+  sizeRecommended = history.state.size;
 }

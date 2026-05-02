@@ -5,4 +5,5 @@ export interface Product {
   description: string;
   image: string;
   features: string[];
+  sizes: number[];
 }

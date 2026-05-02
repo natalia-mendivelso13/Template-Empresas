@@ -30,16 +30,39 @@
         </div>
       </div>
 
+      <div class="detail-sizes">
+      <h4>Tallas disponibles</h4>
+
+      <div class="sizes-list">
+        <button
+          *ngFor="let size of product.sizes"
+          (click)="selectSize(size)"
+          [class.selected]="size === selectedSize"
+        >
+          {{ size }}
+        </button>
+      </div>
+
+      </div>
+
       <div class="detail-action">
-        <button class="btn-measure" (click)="measure()">
-          <span class="measure-icon">◎</span>
+        <button class="btn-measure" (click)="goToMeasurement()">
+          <span class="measure-icon">📏</span>
           Medir mi talla
           <span class="measure-arrow">→</span>
         </button>
-        <p class="action-hint">Serás redirigido a la app de medición externa</p>
+
+        <p class="action-hint">
+          Recomendación precisa en menos de 2 minutos
+        </p>
+
+        <div *ngIf="sizeRecommended">
+          ✅ Talla recomendada: {{ sizeRecommended }}
+        </div>
       </div>
 
     </div>
+    
   </div>
 
 </div>

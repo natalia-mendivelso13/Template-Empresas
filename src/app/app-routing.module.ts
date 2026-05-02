@@ -12,11 +12,12 @@ const routes: Routes = [
   { path: 'dashboard', component: DashboardComponent, canActivate: [authGuard] },
   { path: 'catalog',   component: CatalogComponent,   canActivate: [authGuard] },
   { path: 'product/:id', component: ProductDetailComponent, canActivate: [authGuard] },
-  { path: '**',      redirectTo: 'auth' }
+  { path: '**',      redirectTo: 'auth' },
+
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled' })],
+  imports: [RouterModule.forRoot(routes, { useHash: true })],
   exports: [RouterModule]
 })
 export class AppRoutingModule {}
